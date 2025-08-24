@@ -20,6 +20,7 @@ public class Controller {
     public String calculateType="";
     public String savedNumber="";
     public int result=0;
+    public int count=0;
 
     public void insertNumber(String number) {
         display.setText(display.getText() + number);
@@ -36,8 +37,14 @@ public class Controller {
             firstNumber = currentNumber;
             currentNumber = "";
             calculateType = op;
+            count++;
             display.setText(display.getText() + op);
-
+        }
+        else if(count>1){
+            firstNumber=String.valueOf(result);
+            currentNumber = "";
+            calculateType = op;
+            display.setText(display.getText() + op);
         }
     }
 
